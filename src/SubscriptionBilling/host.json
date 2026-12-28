@@ -1,0 +1,11 @@
+{
+  "version": "2.0",
+  "logging": {
+    "logLevel": {
+      "default": "Warning",
+      "Azure.Core": "Error",
+      "Function.EnqueueDueCharges.User": "Information",
+      "Function.ChargeSubscription.User": "Information"
+    }
+  }
+}
