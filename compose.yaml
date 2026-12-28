@@ -1,0 +1,28 @@
+# Local versions of Azure Service Bus and Azure Storage, which the functions need.
+services:
+  servicebus:
+    image: mcr.microsoft.com/azure-messaging/servicebus-emulator:2.0.1
+    environment:
+      ACCEPT_EULA: "Y"
+      # The emulator stores its messages in the SQL Server of payment-orchestrator, which is already running.
+      SQL_SERVER: sqlserver
+      SQL_WAIT_INTERVAL: 0
+      # Set by scripts/start.ps1. Optional here, so that "docker compose down" works in any terminal.
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD-}
+    volumes:
+      - ./servicebus.json:/ServiceBus_Emulator/ConfigFiles/Config.json:ro
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:5300:5300"
+    networks:
+      - payment-orchestrator
+
+  storage:
+    image: mcr.microsoft.com/azure-storage/azurite:3.38.0
+    ports:
+      - "127.0.0.1:10000-10002:10000-10002"
+
+networks:
+  payment-orchestrator:
+    name: payment-orchestrator_default
+    external: true
